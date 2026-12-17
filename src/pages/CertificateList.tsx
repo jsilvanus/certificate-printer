@@ -19,7 +19,7 @@ export const CertificateList: React.FC<CertificateListProps> = ({
     if (confirm('Are you sure you want to delete this certificate?')) {
       try {
         await deleteCertificate(id);
-      } catch (err) {
+      } catch {
         alert('Failed to delete certificate');
       }
     }

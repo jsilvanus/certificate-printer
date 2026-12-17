@@ -8,19 +8,18 @@ export const useCertificates = () => {
 
   const loadCertificates = useCallback(async () => {
     try {
-      setLoading(true);
       const certs = await db.certificates.toArray();
       setCertificates(certs);
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load certificates');
-    } finally {
-      setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadCertificates();
+    // oxlint-disable-next-line react/set-state-in-effect
+    setLoading(true);
+    loadCertificates().finally(() => setLoading(false));
   }, [loadCertificates]);
 
   const createCertificate = useCallback(
