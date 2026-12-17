@@ -2,7 +2,7 @@
 
 A fully frontend-based React application for creating PDF certificate templates, configuring variable fields, and generating personalized certificates. All PDF processing and user data remain on your computer—no backend services, no cloud uploads, and complete privacy.
 
-## Features (Milestone 1)
+## Features (Milestone 1 ✅ Complete)
 
 ✅ **Certificate Management**
 - Create new certificate templates
@@ -17,14 +17,24 @@ A fully frontend-based React application for creating PDF certificate templates,
 - Local storage of original PDF files
 - Fast loading from IndexedDB
 
-## Planned Features (Upcoming Milestones)
+## Features (Milestone 2 ✅ Complete)
 
-**Milestone 2 — Certificate Editor**
+✅ **Certificate Editor**
 - Visual PDF editor with page navigation
-- Configurable page rotation (0°, 90°, 180°, 270°)
-- Define rectangular areas for variable field insertion
-- Configure field properties (font, size, alignment, etc.)
-- Support for multiple field types (text, date, number, multiline)
+- Zoom and rotation controls
+- Draw rectangular fields directly on PDF pages
+- Field property editing panel:
+  - Configure field labels and input types (text, date, number, multiline)
+  - Set position and dimensions in PDF coordinates
+  - Customize fonts (family, size, color)
+  - Control text alignment (horizontal and vertical)
+  - Toggle multiline support
+- Multi-page support with per-page field listing
+- Real-time field visualization with selection highlighting
+- Save/persist field configurations to IndexedDB
+- Delete individual fields or entire certificates
+
+## Planned Features (Upcoming Milestones)
 
 **Milestone 3 — PDF Generation**
 - Generate form from configured fields
@@ -32,8 +42,7 @@ A fully frontend-based React application for creating PDF certificate templates,
 - Preview generated certificates
 - Download, print, and save PDFs
 - Support for page rotation in generated output
-
-**Milestone 4 — Reliability & Features**
+- Automatic text overflow handling
 - Finnish character support (Ä, Ö, Å, ä, ö, å)
 - Import/export certificate templates as ZIP archives
 - Overflow handling and text wrapping
