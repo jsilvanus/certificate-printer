@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import CertificateList from './pages/CertificateList';
 import CreateCertificate from './pages/CreateCertificate';
 import CertificateEditor from './pages/CertificateEditor';
+import UseCertificate from './pages/UseCertificate';
 import './App.css';
 
 function AppContent() {
@@ -28,6 +29,7 @@ function AppContent() {
           <Route path="/" element={<CertificateList onNavigate={navigate} />} />
           <Route path="/create" element={<CreateCertificate onNavigate={navigate} />} />
           <Route path="/edit/:id" element={<CertificateEditor />} />
+          <Route path="/use/:id" element={<UseCertificate />} />
         </Routes>
       </main>
 
