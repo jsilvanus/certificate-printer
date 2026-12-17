@@ -1,6 +1,11 @@
 import { useState, useCallback, useEffect } from 'react';
 import { db, type Certificate } from '../db/database';
 
+// Simple UUID generator
+const generateUUID = (): string => {
+  return `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+};
+
 export const useCertificates = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
@@ -25,7 +30,9 @@ export const useCertificates = () => {
   const createCertificate = useCallback(
     async (name: string, description: string, pdfFiles: ArrayBuffer[]) => {
       try {
+        const certId = generateUUID();
         const newCert: Certificate = {
+          id: certId,
           name,
           description,
           pdfFiles,
@@ -34,15 +41,16 @@ export const useCertificates = () => {
           createdAt: new Date(),
           modifiedAt: new Date(),
           pages: pdfFiles.map((_, idx) => ({
+            id: generateUUID(),
             pageIndex: idx,
             rotation: 0,
           })),
           fields: [],
         };
 
-        const id = await db.certificates.add(newCert);
+        await db.certificates.add(newCert);
         await loadCertificates();
-        return id;
+        return certId;
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Failed to create certificate';
         setError(message);
@@ -53,7 +61,7 @@ export const useCertificates = () => {
   );
 
   const deleteCertificate = useCallback(
-    async (id: number) => {
+    async (id: string) => {
       try {
         await db.certificates.delete(id);
         await loadCertificates();
@@ -67,10 +75,10 @@ export const useCertificates = () => {
   );
 
   const updateCertificate = useCallback(
-    async (id: number, updates: Partial<Certificate>) => {
+    async (certificate: Certificate) => {
       try {
-        await db.certificates.update(id, {
-          ...updates,
+        await db.certificates.put({
+          ...certificate,
           modifiedAt: new Date(),
         });
         await loadCertificates();
@@ -83,7 +91,7 @@ export const useCertificates = () => {
     [loadCertificates]
   );
 
-  const getCertificate = useCallback(async (id: number) => {
+  const getCertificate = useCallback(async (id: string) => {
     try {
       return await db.certificates.get(id);
     } catch (err) {

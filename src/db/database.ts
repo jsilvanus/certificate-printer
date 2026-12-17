@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 
 export interface Certificate {
-  id?: number;
+  id: string; // Use string IDs for consistency
   name: string;
   description: string;
   pdfFiles: ArrayBuffer[]; // Store original PDF data
@@ -14,13 +14,13 @@ export interface Certificate {
 }
 
 export interface CertificatePage {
-  id?: number;
+  id: string; // Use string IDs
   pageIndex: number;
   rotation: number; // 0, 90, 180, 270
 }
 
 export interface CertificateField {
-  id?: number;
+  id: string; // Use string IDs
   key: string;
   label: string;
   inputType: 'text' | 'date' | 'number' | 'multiline';
@@ -44,7 +44,7 @@ export class CertificateDatabase extends Dexie {
   constructor() {
     super('CertificateDB');
     this.version(1).stores({
-      certificates: '++id, name, modifiedAt',
+      certificates: 'id, name, modifiedAt',
     });
   }
 }

@@ -1,0 +1,156 @@
+.certificate-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.certificate-editor.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 16px;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.btn-back {
+  padding: 8px 12px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-back:hover {
+  background-color: #f9f9f9;
+  color: #333;
+  border-color: #0066cc;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+.header-title .subtitle {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #999;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.save-message {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.save-message.success {
+  background-color: #e6ffe6;
+  color: #2d662d;
+  border: 1px solid #b3f0b3;
+}
+
+.save-message.error {
+  background-color: #ffe6e6;
+  color: #662d2d;
+  border: 1px solid #f0b3b3;
+}
+
+.btn-save,
+.btn-delete {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-save {
+  background-color: #0066cc;
+  color: white;
+  border-color: #0066cc;
+}
+
+.btn-save:hover:not(:disabled) {
+  background-color: #0052a3;
+  border-color: #0052a3;
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-delete {
+  background-color: white;
+  color: #c33;
+  border-color: #c33;
+}
+
+.btn-delete:hover {
+  background-color: #fce6e6;
+}
+
+.editor-container {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+.editor-footer {
+  padding: 12px 20px;
+  background-color: white;
+  border-top: 1px solid #ddd;
+  font-size: 12px;
+  color: #666;
+}
+
+.footer-info {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.footer-tips {
+  font-size: 11px;
+  font-style: italic;
+  color: #999;
+}
+
+.footer-tips p {
+  margin: 0;
+}

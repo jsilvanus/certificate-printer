@@ -1,34 +1,11 @@
-import { useState } from 'react';
-import { CertificateList } from './pages/CertificateList';
-import { CreateCertificate } from './pages/CreateCertificate';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import CertificateList from './pages/CertificateList';
+import CreateCertificate from './pages/CreateCertificate';
+import CertificateEditor from './pages/CertificateEditor';
 import './App.css';
 
-type AppPage = 'list' | 'create' | 'edit' | 'use';
-
-export function App() {
-  const [currentPage, setCurrentPage] = useState<AppPage>('list');
-
-  const handleCreateNew = () => {
-    setCurrentPage('create');
-  };
-
-  const handleCreateComplete = () => {
-    setCurrentPage('list');
-  };
-
-  const handleEdit = (id: number) => {
-    // Will be implemented in Milestone 2
-    console.log('Edit:', id);
-  };
-
-  const handleUse = (id: number) => {
-    // Will be implemented in Milestone 3
-    console.log('Use:', id);
-  };
-
-  const handleBackToList = () => {
-    setCurrentPage('list');
-  };
+function AppContent() {
+  const navigate = useNavigate();
 
   return (
     <div className="app">
@@ -37,8 +14,8 @@ export function App() {
           <h1 className="app-title">Certificate Printer</h1>
           <nav className="app-nav">
             <button 
-              className={`nav-link ${currentPage === 'list' ? 'active' : ''}`}
-              onClick={handleBackToList}
+              className="nav-link"
+              onClick={() => navigate('/')}
             >
               Certificates
             </button>
@@ -47,25 +24,25 @@ export function App() {
       </header>
 
       <main className="app-content">
-        {currentPage === 'list' && (
-          <CertificateList
-            onCreateNew={handleCreateNew}
-            onEdit={handleEdit}
-            onUse={handleUse}
-          />
-        )}
-        {currentPage === 'create' && (
-          <CreateCertificate
-            onComplete={handleCreateComplete}
-            onCancel={handleBackToList}
-          />
-        )}
+        <Routes>
+          <Route path="/" element={<CertificateList onNavigate={navigate} />} />
+          <Route path="/create" element={<CreateCertificate onNavigate={navigate} />} />
+          <Route path="/edit/:id" element={<CertificateEditor />} />
+        </Routes>
       </main>
 
       <footer className="app-footer">
         <p>All PDF processing and data remain on your computer. No data is transmitted to any server.</p>
       </footer>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 

@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import { PDFUpload } from '../components/PDFUpload';
+import { useNavigate } from 'react-router-dom';
+import PDFUpload from '../components/PDFUpload';
 import { useCertificates } from '../hooks/useCertificates';
 import './CreateCertificate.css';
 
 interface CreateCertificateProps {
-  onComplete: (certificateId: number) => void;
-  onCancel: () => void;
+  onNavigate: (path: string) => void;
 }
 
-export const CreateCertificate: React.FC<CreateCertificateProps> = ({
-  onComplete,
-  onCancel,
-}) => {
+const CreateCertificate: React.FC<CreateCertificateProps> = () => {
+  const navigate = useNavigate();
   const { createCertificate, error } = useCertificates();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -53,7 +51,7 @@ export const CreateCertificate: React.FC<CreateCertificateProps> = ({
       );
 
       const certId = await createCertificate(name, description, buffers);
-      onComplete(certId);
+      navigate(`/edit/${certId}`);
     } catch (err) {
       alert(err instanceof Error ? err.message : 'Failed to create certificate');
     } finally {
@@ -129,7 +127,7 @@ export const CreateCertificate: React.FC<CreateCertificateProps> = ({
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={onCancel}
+            onClick={() => navigate('/')}
             disabled={creating}
           >
             Cancel
@@ -146,3 +144,5 @@ export const CreateCertificate: React.FC<CreateCertificateProps> = ({
     </div>
   );
 };
+
+export default CreateCertificate;

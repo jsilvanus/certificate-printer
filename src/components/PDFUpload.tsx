@@ -81,3 +81,5 @@ export const PDFUpload: React.FC<PDFUploadProps> = ({
     </div>
   );
 };
+
+export default PDFUpload;

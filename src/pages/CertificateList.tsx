@@ -1,21 +1,17 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCertificates } from '../hooks/useCertificates';
 import './CertificateList.css';
 
 interface CertificateListProps {
-  onCreateNew: () => void;
-  onEdit: (id: number) => void;
-  onUse: (id: number) => void;
+  onNavigate: (path: string) => void;
 }
 
-export const CertificateList: React.FC<CertificateListProps> = ({
-  onCreateNew,
-  onEdit,
-  onUse,
-}) => {
+const CertificateList: React.FC<CertificateListProps> = () => {
+  const navigate = useNavigate();
   const { certificates, loading, error, deleteCertificate } = useCertificates();
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this certificate?')) {
       try {
         await deleteCertificate(id);
@@ -37,7 +33,7 @@ export const CertificateList: React.FC<CertificateListProps> = ({
     <div className="certificate-list">
       <div className="certificate-list-header">
         <h1>Certificates</h1>
-        <button className="btn btn-primary" onClick={onCreateNew}>
+        <button className="btn btn-primary" onClick={() => navigate('/create')}>
           + Create Certificate
         </button>
       </div>
@@ -65,29 +61,29 @@ export const CertificateList: React.FC<CertificateListProps> = ({
                     <strong>{cert.name}</strong>
                     {cert.description && <p className="desc">{cert.description}</p>}
                   </td>
-                  <td>{cert.pageCount}</td>
-                  <td>{cert.fieldCount}</td>
+                  <td>{cert.pages?.length || 0}</td>
+                  <td>{cert.fields?.length || 0}</td>
                   <td className="date">
                     {new Date(cert.modifiedAt).toLocaleDateString()}
                   </td>
                   <td className="actions">
                     <button 
                       className="btn btn-small btn-secondary"
-                      onClick={() => onUse(cert.id!)}
+                      onClick={() => navigate(`/use/${cert.id}`)}
                       title="Generate a certificate from this template"
                     >
                       Use
                     </button>
                     <button 
                       className="btn btn-small btn-secondary"
-                      onClick={() => onEdit(cert.id!)}
+                      onClick={() => navigate(`/edit/${cert.id}`)}
                       title="Edit this certificate"
                     >
                       Edit
                     </button>
                     <button 
                       className="btn btn-small btn-danger"
-                      onClick={() => handleDelete(cert.id!)}
+                      onClick={() => handleDelete(cert.id)}
                       title="Delete this certificate"
                     >
                       Delete
@@ -102,3 +98,5 @@ export const CertificateList: React.FC<CertificateListProps> = ({
     </div>
   );
 };
+
+export default CertificateList;
