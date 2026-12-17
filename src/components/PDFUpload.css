@@ -1,0 +1,43 @@
+.pdf-upload {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+.pdf-upload:hover {
+  border-color: #0066cc;
+  background-color: #f0f7ff;
+}
+
+.pdf-upload.accepting {
+  border-color: #0066cc;
+  background-color: #e6f2ff;
+  box-shadow: 0 0 10px rgba(0, 102, 204, 0.2);
+}
+
+.pdf-upload.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pdf-upload-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.pdf-upload h3 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.pdf-upload p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
