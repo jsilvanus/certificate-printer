@@ -34,22 +34,40 @@ A fully frontend-based React application for creating PDF certificate templates,
 - Save/persist field configurations to IndexedDB
 - Delete individual fields or entire certificates
 
+## Features (Milestone 3 ✅ Complete)
+
+✅ **Certificate Generation**
+- Automatic form generation from configured fields
+- Form validation with required field checks
+- Support for text, date, number, and multiline input types
+- Form-based certificate generation workflow
+- Configurable page rotation options:
+  - No rotation
+  - Rotate page 2 only
+  - Rotate even pages (2, 4, 6...)
+  - Rotate odd pages (1, 3, 5...)
+- **PDF Quality Preservation**:
+  - Uses pdf-lib for direct PDF manipulation (no rasterization)
+  - Preserves vector graphics and embedded images
+  - Maintains original page dimensions
+  - Keeps original text selectable where possible
+  - Only adds variable text overlays and applies requested rotations
+- Finnish character support (Ä, Ö, Å, ä, ö, å)
+- Text overflow handling with word wrapping
+- PDF preview with page navigation
+- Download/save PDF to computer
+- Print functionality
+- Generate another certificate from same template
+
 ## Planned Features (Upcoming Milestones)
 
-**Milestone 3 — PDF Generation**
-- Generate form from configured fields
-- Fill in values and produce completed PDFs
-- Preview generated certificates
-- Download, print, and save PDFs
-- Support for page rotation in generated output
-- Automatic text overflow handling
-- Finnish character support (Ä, Ö, Å, ä, ö, å)
+**Milestone 4 — Reliability**
 - Import/export certificate templates as ZIP archives
-- Overflow handling and text wrapping
 - Comprehensive error handling
 - Storage quota management
+- UI refinements
 
-**Milestone 5 — Publishing**
+**Milestone 5 — Publishing** ✅ In Progress
 - GitHub Pages deployment
 - Automated CI/CD with GitHub Actions
 - Production URL configuration
@@ -196,15 +214,57 @@ Locally preview the production build before deployment.
 
 ## Deployment
 
-### GitHub Pages
+### GitHub Pages Setup & Deployment
 
-Deployment to GitHub Pages will be configured in Milestone 5. When enabled:
+The application is configured for automatic deployment to GitHub Pages on every push to the `main` branch.
 
-1. Push to `main` branch
-2. GitHub Actions automatically builds and deploys
-3. Site is available at `https://<username>.github.io/certificate-printer/`
+#### Automatic Workflow (Recommended)
 
-### Local Testing
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) has been created to:
+1. Install dependencies using the lockfile
+2. Run TypeScript type checks
+3. Build the production application with `npm run build`
+4. Deploy the `dist/` directory to GitHub Pages
+5. Publish the application at `https://jsilvanus.github.io/certificate-printer/`
+
+**To enable the workflow:**
+
+1. Go to your repository on GitHub (https://github.com/jsilvanus/certificate-printer)
+2. Navigate to **Settings** → **Pages**
+3. Under "Build and deployment":
+   - **Source**: Select "GitHub Actions"
+   - Save the configuration
+4. The workflow will automatically run on the next push to `main`
+
+#### Manual Deployment Alternative
+
+If you need to deploy manually:
+
+```bash
+npm run build
+npm run preview
+```
+
+Then use GitHub's deployment UI or the `gh` CLI to upload the `dist/` directory.
+
+#### Configuration
+
+The Vite application is configured with a dynamic base path for GitHub Pages:
+- **Local development**: `/` (root)
+- **GitHub Pages**: `/certificate-printer/` (repository name)
+
+This is handled automatically via the `VITE_BASE_PATH` environment variable in the GitHub Actions workflow.
+
+### Verification After Deployment
+
+After GitHub Pages is enabled:
+1. Visit `https://jsilvanus.github.io/certificate-printer/`
+2. Verify that the application loads correctly
+3. Test certificate creation and PDF generation
+4. Verify IndexedDB persistence works at the GitHub Pages origin
+5. Confirm no network requests are made to external services (privacy check)
+
+### Local Testing Before Deployment
 
 ```bash
 npm run build
@@ -269,5 +329,14 @@ For issues, feature requests, or questions:
 
 ---
 
-**Current Status**: Milestone 1 — Foundation complete. Ready for Milestone 2 (certificate editor).
+**Current Status**: Milestone 3 ✅ Complete. Milestone 5 (GitHub Pages deployment) in progress.
+
+## GitHub Pages URL
+
+Once deployed, the application will be available at:
+
+**🌐 https://jsilvanus.github.io/certificate-printer/**
+
+The GitHub Actions workflow will automatically build and deploy on every push to `main`.
+
 
